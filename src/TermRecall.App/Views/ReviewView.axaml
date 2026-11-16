@@ -1,0 +1,78 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TermRecall.ViewModels"
+             xmlns:controls="using:TermRecall.Controls"
+             x:Class="TermRecall.Views.ReviewView"
+             x:DataType="vm:ReviewSessionViewModel"
+             Classes="page">
+  <Grid Margin="16,8,16,12" RowDefinitions="Auto,*,Auto">
+    <StackPanel Spacing="8" IsVisible="{Binding HasCards}">
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <TextBlock Text="{Binding ProgressText}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        <Button Grid.Column="1" Content="Материалы" Command="{Binding ToggleExtrasCommand}" Classes="quiet" MinHeight="36"/>
+        <Button Grid.Column="2" Content="Пауза" Command="{Binding PauseCommand}" Classes="quiet" MinHeight="36"/>
+      </Grid>
+      <ProgressBar Minimum="0" Maximum="1" Value="{Binding Progress}"/>
+      <TextBlock Text="{Binding SessionLabel}" Classes="muted"/>
+      <TextBlock Text="{Binding Calculation}" Classes="caption"/>
+    </StackPanel>
+
+    <controls:Flashcard Grid.Row="1" Margin="0,8"
+                        IsVisible="{Binding HasCards}"
+                        TermKey="{Binding TermKey}"
+                        CardTitle="{Binding CardTitle}"
+                        CardCategory="{Binding CardCategory}"
+                        CardDefinition="{Binding CardDefinition}"
+                        CardExample="{Binding CardExample}"
+                        CardExplanation="{Binding CardExplanation}"
+                        ShowExample="{Binding HasExample}"
+                        ShowExplanation="{Binding HasExplanation}"
+                        ShowExtras="{Binding ShowExtras}"
+                        IsRevealed="{Binding IsRevealed}"/>
+
+    <ScrollViewer Grid.Row="1" IsVisible="{Binding ShowResults}" Margin="4,8">
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <TextBlock Text="Сессия завершена" Classes="h2"/>
+          <TextBlock Text="Цифры взяты из ответов этой сессии, а не из всей истории." Classes="muted"/>
+          <UniformGrid Columns="2" RowSpacing="8">
+            <StackPanel Margin="0,0,6,0"><TextBlock Text="Карточек" Classes="caption"/><TextBlock Text="{Binding ResultReviewed}" FontSize="24" FontWeight="SemiBold"/></StackPanel>
+            <StackPanel Margin="6,0,0,0"><TextBlock Text="Успешных" Classes="caption"/><TextBlock Text="{Binding ResultSuccessful}" FontSize="24" FontWeight="SemiBold"/></StackPanel>
+            <StackPanel Margin="0,0,6,0"><TextBlock Text="Неудачных" Classes="caption"/><TextBlock Text="{Binding ResultFailed}" FontSize="24" FontWeight="SemiBold"/></StackPanel>
+            <StackPanel Margin="6,0,0,0"><TextBlock Text="Средняя оценка" Classes="caption"/><TextBlock Text="{Binding ResultAverage}" FontSize="24" FontWeight="SemiBold"/></StackPanel>
+          </UniformGrid>
+          <TextBlock Text="{Binding ResultTime, StringFormat=Время: {0}}"/>
+          <TextBlock Text="{Binding ResultIntervals}"/>
+          <TextBlock Text="{Binding ResultMastered, StringFormat=Освоены в этой сессии: {0}}"/>
+        </StackPanel>
+      </Border>
+    </ScrollViewer>
+
+    <StackPanel Grid.Row="2" Spacing="8">
+      <Button Content="Показать определение" Command="{Binding RevealCommand}" Classes="primary"
+              IsVisible="{Binding ShowReveal}"/>
+      <Image Source="{Binding CardImage}" MaxHeight="140" Stretch="Uniform" IsVisible="{Binding ShowCardImage}"/>
+      <Button Content="Слушать запись" Command="{Binding PlayAudioCommand}" Classes="secondary" IsVisible="{Binding ShowCardAudio}"/>
+      <TextBlock Text="Насколько легко вспомнили? 0–2 — не вспомнили, следующее повторение завтра. 3–5 — вспомнили, интервал увеличится."
+                 Classes="caption" TextWrapping="Wrap" IsVisible="{Binding ShowGrades}"/>
+      <UniformGrid Columns="3" RowSpacing="8" ColumnSpacing="8" IsVisible="{Binding ShowGrades}">
+        <Button Classes="grade g0" Command="{Binding GradeCommand}" CommandParameter="0"><TextBlock Text="0 Не вспомнил" TextWrapping="Wrap" TextAlignment="Center"/></Button>
+        <Button Classes="grade g1" Command="{Binding GradeCommand}" CommandParameter="1"><TextBlock Text="1 Очень смутно" TextWrapping="Wrap" TextAlignment="Center"/></Button>
+        <Button Classes="grade g2" Command="{Binding GradeCommand}" CommandParameter="2"><TextBlock Text="2 Узнал ответ" TextWrapping="Wrap" TextAlignment="Center"/></Button>
+        <Button Classes="grade g3" Command="{Binding GradeCommand}" CommandParameter="3"><TextBlock Text="3 С трудом" TextWrapping="Wrap" TextAlignment="Center"/></Button>
+        <Button Classes="grade g4" Command="{Binding GradeCommand}" CommandParameter="4"><TextBlock Text="4 Вспомнил" TextWrapping="Wrap" TextAlignment="Center"/></Button>
+        <Button Classes="grade g5" Command="{Binding GradeCommand}" CommandParameter="5"><TextBlock Text="5 Сразу" TextWrapping="Wrap" TextAlignment="Center"/></Button>
+      </UniformGrid>
+      <StackPanel IsVisible="{Binding ShowEmpty}" Spacing="12">
+        <Border Classes="card">
+          <TextBlock Text="{Binding Summary}" FontSize="18"/>
+        </Border>
+        <Button Content="На главную" Command="{Binding FinishCommand}" Classes="primary"/>
+      </StackPanel>
+      <StackPanel IsVisible="{Binding ShowResults}" Spacing="8">
+        <Button Content="Повторить ошибки" Command="{Binding RepeatMistakesCommand}" Classes="secondary" IsVisible="{Binding ShowRepeat}"/>
+        <Button Content="На главную" Command="{Binding FinishCommand}" Classes="primary"/>
+      </StackPanel>
+    </StackPanel>
+  </Grid>
+</UserControl>

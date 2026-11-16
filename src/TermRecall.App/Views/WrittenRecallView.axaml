@@ -1,0 +1,60 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TermRecall.ViewModels"
+             x:Class="TermRecall.Views.WrittenRecallView"
+             x:DataType="vm:WrittenRecallViewModel"
+             Classes="page">
+  <Grid Margin="16,8,16,12" RowDefinitions="Auto,*,Auto">
+    <StackPanel Spacing="8" IsVisible="{Binding HasCards}">
+      <TextBlock Text="{Binding ProgressText}" FontWeight="SemiBold"/>
+      <ProgressBar Minimum="0" Maximum="1" Value="{Binding Progress}"/>
+      <TextBlock Text="Самооценка сохранится отдельно и не сдвинет дату повторения." Classes="muted" TextWrapping="Wrap"/>
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="1" Margin="0,8">
+      <StackPanel Spacing="12" IsVisible="{Binding HasCards}">
+        <Border Classes="card">
+          <StackPanel Spacing="8">
+            <TextBlock Text="{Binding CardCategory}" Classes="caption"/>
+            <TextBlock Text="{Binding CardTitle}" FontSize="28" FontWeight="SemiBold"/>
+          </StackPanel>
+        </Border>
+        <TextBox IsVisible="{Binding ShowComposer}" Text="{Binding AnswerText}" AcceptsReturn="True"
+                 Watermark="Напишите определение своими словами" MinHeight="140" TextWrapping="Wrap"/>
+        <Border Classes="card" IsVisible="{Binding ShowCompare}">
+          <StackPanel Spacing="10">
+            <TextBlock Text="Ваш ответ" Classes="caption"/>
+            <TextBlock Text="{Binding OwnAnswer}"/>
+            <TextBlock Text="Определение из библиотеки" Classes="caption"/>
+            <TextBlock Text="{Binding OfficialDefinition}" FontWeight="Medium"/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <StackPanel Grid.Row="2" Spacing="8">
+      <Button Content="Проверить" Command="{Binding CheckCommand}" Classes="primary" IsVisible="{Binding ShowComposer}"/>
+      <TextBlock Text="Сравните свой текст с определением. 0 — мимо, 5 — почти дословно. Дата повторения от этого не меняется."
+                 Classes="caption" TextWrapping="Wrap" IsVisible="{Binding ShowCompare}"/>
+      <UniformGrid Columns="3" RowSpacing="8" ColumnSpacing="8" IsVisible="{Binding ShowCompare}">
+        <Button Content="0&#10;Мимо" Classes="grade g0" Command="{Binding GradeCommand}" CommandParameter="0"/>
+        <Button Content="1&#10;Почти мимо" Classes="grade g1" Command="{Binding GradeCommand}" CommandParameter="1"/>
+        <Button Content="2&#10;Узнал тему" Classes="grade g2" Command="{Binding GradeCommand}" CommandParameter="2"/>
+        <Button Content="3&#10;С пробелами" Classes="grade g3" Command="{Binding GradeCommand}" CommandParameter="3"/>
+        <Button Content="4&#10;Близко" Classes="grade g4" Command="{Binding GradeCommand}" CommandParameter="4"/>
+        <Button Content="5&#10;Точно" Classes="grade g5" Command="{Binding GradeCommand}" CommandParameter="5"/>
+      </UniformGrid>
+      <StackPanel IsVisible="{Binding IsComplete}" Spacing="12">
+        <Border Classes="card">
+          <StackPanel Spacing="6">
+            <TextBlock Text="{Binding Summary}" FontSize="18"/>
+            <TextBlock Text="{Binding ResultReviewed, StringFormat=Ответов: {0}}"/>
+            <TextBlock Text="{Binding ResultAverage, StringFormat=Средняя самооценка: {0}}"/>
+            <TextBlock Text="{Binding ResultTime, StringFormat=Время: {0}}"/>
+          </StackPanel>
+        </Border>
+        <Button Content="К обучению" Command="{Binding FinishCommand}" Classes="primary"/>
+      </StackPanel>
+    </StackPanel>
+  </Grid>
+</UserControl>

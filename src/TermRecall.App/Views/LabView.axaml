@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TermRecall.ViewModels"
+             x:Class="TermRecall.Views.LabView"
+             x:DataType="vm:LabViewModel"
+             Classes="page">
+  <ScrollViewer>
+    <StackPanel Margin="20,16,20,24" Spacing="12">
+      <TextBlock Text="Лаборатория SM-2" Classes="h1"/>
+      <TextBlock Text="Тот же расчёт, что и на карточке. Числа живут только на этом экране и не записываются в термины."
+                 Classes="muted" TextWrapping="Wrap"/>
+      <TextBlock Text="EF' = EF + (0,1 − (5 − q) × (0,08 + (5 − q) × 0,02)), не ниже 1,3. Успех при q ≥ 3: интервалы 1, затем 6, затем round(I × EF'). Освоенным термин становится, когда интервал не короче порога и успешных повторений уже не меньше двух. Индекс E = 0,5·P + 0,2·R + 0,3·C. При P=80, R=50, C=20 получается 56. Доля интервала M = I / порог, для 6 из 21 это около 28,6%. Это не вероятность вспомнить."
+                 Classes="caption" TextWrapping="Wrap"/>
+
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Состояние перед оценкой" Classes="caption"/>
+          <TextBlock Text="Лёгкость" Classes="caption"/>
+          <TextBox Text="{Binding EaseText}" Watermark="2,5"/>
+          <TextBlock Text="Интервал, дни" Classes="caption"/>
+          <TextBox Text="{Binding IntervalText}" Watermark="0"/>
+          <TextBlock Text="Успешных повторений" Classes="caption"/>
+          <TextBox Text="{Binding RepetitionText}" Watermark="0"/>
+          <Button Content="Вернуть начало: 2,5 / 0 / 0" Command="{Binding ResetCommand}" Classes="secondary"/>
+          <Button Content="Пример курсовой: 4, затем 5, затем 4" Command="{Binding CourseworkCommand}" Classes="secondary"/>
+        </StackPanel>
+      </Border>
+
+      <TextBlock Text="Оценка. Поля выше станут новым состоянием, следующая оценка продолжится с них."
+                 Classes="caption" TextWrapping="Wrap"/>
+      <UniformGrid Columns="3" RowSpacing="8" ColumnSpacing="8">
+        <Button Content="0&#10;Не вспомнил" Classes="grade g0" Command="{Binding ApplyCommand}" CommandParameter="0"/>
+        <Button Content="1&#10;Очень смутно" Classes="grade g1" Command="{Binding ApplyCommand}" CommandParameter="1"/>
+        <Button Content="2&#10;Узнал ответ" Classes="grade g2" Command="{Binding ApplyCommand}" CommandParameter="2"/>
+        <Button Content="3&#10;С трудом" Classes="grade g3" Command="{Binding ApplyCommand}" CommandParameter="3"/>
+        <Button Content="4&#10;Вспомнил" Classes="grade g4" Command="{Binding ApplyCommand}" CommandParameter="4"/>
+        <Button Content="5&#10;Сразу" Classes="grade g5" Command="{Binding ApplyCommand}" CommandParameter="5"/>
+      </UniformGrid>
+
+      <TextBlock Text="{Binding ErrorText}" Foreground="{DynamicResource DangerBrush}" TextWrapping="Wrap" IsVisible="{Binding HasError}"/>
+
+      <Border Classes="card">
+        <StackPanel Spacing="6">
+          <TextBlock Text="Расчёт" Classes="caption"/>
+          <TextBlock Text="{Binding ResultText}" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Border>
+
+      <ItemsControl ItemsSource="{Binding Steps}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <TextBlock Text="{Binding}" Classes="muted" TextWrapping="Wrap" Margin="0,0,0,6"/>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,125 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TermRecall.ViewModels"
+             xmlns:controls="using:TermRecall.Controls"
+             x:Class="TermRecall.Views.DashboardView"
+             x:DataType="vm:DashboardViewModel"
+             Classes="page">
+  <ScrollViewer>
+    <StackPanel Margin="20,12,20,24" Spacing="14">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="2">
+          <TextBlock Text="{Binding Greeting}" Classes="h1"/>
+          <TextBlock Text="{Binding TodayText}" Classes="muted"/>
+        </StackPanel>
+        <Button Grid.Column="1" Classes="quiet" Content="Настройки" Command="{Binding OpenSettingsCommand}" VerticalAlignment="Top"/>
+      </Grid>
+
+      <Border IsVisible="{Binding ShowDemo}" Background="{DynamicResource AccentSoftBrush}" CornerRadius="16" Padding="14">
+        <TextBlock Text="Открыта демонстрационная база. Она лежит в отдельном файле и не смешивается с вашими терминами." TextWrapping="Wrap"/>
+      </Border>
+
+      <Border IsVisible="{Binding ShowReminder}" Background="{DynamicResource WarningSoftBrush}" CornerRadius="16" Padding="14">
+        <TextBlock Text="Пора открыть TermRecall: напоминание включено, а повторений сегодня ещё не было."/>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Твой прогресс сегодня" Classes="h3"/>
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="{Binding GoalText}" FontSize="28" FontWeight="SemiBold"/>
+            <TextBlock Grid.Column="1" Text="{Binding GoalPercentText}" Foreground="{DynamicResource AccentBrush}" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center"/>
+          </Grid>
+          <ProgressBar Minimum="0" Maximum="100" Value="{Binding GoalPercent}"/>
+          <TextBlock Text="{Binding GoalRemainingText}" Classes="muted"/>
+          <TextBlock Text="{Binding SuccessText, StringFormat=Успешность ответов за всё время: {0}}" Classes="caption"/>
+        </StackPanel>
+      </Border>
+
+      <Border CornerRadius="28" Padding="22">
+        <Border.Background>
+          <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,120%">
+            <GradientStop Color="#7058F5" Offset="0"/>
+            <GradientStop Color="#927CFF" Offset="1"/>
+          </LinearGradientBrush>
+        </Border.Background>
+        <StackPanel Spacing="8">
+          <TextBlock Text="{Binding HeroTitle}" Foreground="#E7E4FF" FontSize="14"/>
+          <TextBlock Text="{Binding HeroValue}" Foreground="White" FontSize="52" FontWeight="SemiBold"/>
+          <TextBlock Text="{Binding HeroCaption}" Foreground="#F4F2FF"/>
+          <Button Content="{Binding ActionText}" Command="{Binding StartCommand}" Margin="0,8,0,0"
+                  Background="White" Foreground="#7058F5" FontWeight="SemiBold"/>
+        </StackPanel>
+      </Border>
+
+      <TextBlock Text="Библиотека" Classes="h3"/>
+      <UniformGrid Columns="2" RowSpacing="10">
+        <Border Classes="card" Margin="0,0,5,0"><StackPanel Spacing="2"><TextBlock Text="Всего" Classes="caption"/><TextBlock Text="{Binding LibraryCount}" FontSize="26" FontWeight="SemiBold"/></StackPanel></Border>
+        <Border Classes="card" Margin="5,0,0,0"><StackPanel Spacing="2"><TextBlock Text="Новые" Classes="caption"/><TextBlock Text="{Binding NewCount}" FontSize="26" FontWeight="SemiBold"/></StackPanel></Border>
+        <Border Classes="card" Margin="0,0,5,0"><StackPanel Spacing="2"><TextBlock Text="Изучаются" Classes="caption"/><TextBlock Text="{Binding LearningCount}" FontSize="26" FontWeight="SemiBold"/></StackPanel></Border>
+        <Border Classes="card" Margin="5,0,0,0"><StackPanel Spacing="2"><TextBlock Text="Освоены" Classes="caption"/><TextBlock Text="{Binding MasteredCount}" FontSize="26" FontWeight="SemiBold"/></StackPanel></Border>
+      </UniformGrid>
+      <UniformGrid Columns="2">
+        <Border Classes="card" Margin="0,0,5,0"><StackPanel Spacing="2"><TextBlock Text="Сложные" Classes="caption"/><TextBlock Text="{Binding DifficultCount}" FontSize="26" FontWeight="SemiBold"/></StackPanel></Border>
+        <Border Classes="card" Margin="5,0,0,0"><StackPanel Spacing="2"><TextBlock Text="Серия дней" Classes="caption"/><TextBlock Text="{Binding StreakText}" FontSize="26" FontWeight="SemiBold"/></StackPanel></Border>
+      </UniformGrid>
+
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <TextBlock Text="План на сегодня" Classes="h3"/>
+          <Grid ColumnDefinitions="*,*">
+            <StackPanel Spacing="2"><TextBlock Text="Просрочено" Classes="caption"/><TextBlock Text="{Binding OverduePlan}" FontSize="22" FontWeight="SemiBold"/></StackPanel>
+            <StackPanel Grid.Column="1" Spacing="2"><TextBlock Text="Срок сегодня" Classes="caption"/><TextBlock Text="{Binding DueTodayPlan}" FontSize="22" FontWeight="SemiBold"/></StackPanel>
+          </Grid>
+          <Grid ColumnDefinitions="*,*">
+            <StackPanel Spacing="2"><TextBlock Text="Новые в сессии" Classes="caption"/><TextBlock Text="{Binding NewPlan}" FontSize="22" FontWeight="SemiBold"/></StackPanel>
+            <StackPanel Grid.Column="1" Spacing="2"><TextBlock Text="Карточек в сессии" Classes="caption"/><TextBlock Text="{Binding LoadPlan}" FontSize="22" FontWeight="SemiBold"/></StackPanel>
+          </Grid>
+          <TextBlock Text="{Binding PlanNote}" Classes="muted"/>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="6">
+          <TextBlock Text="Что сделать дальше" Classes="h3"/>
+          <TextBlock Text="{Binding Recommendation}"/>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <TextBlock Text="Активность за 7 дней" Classes="h3"/>
+          <controls:BarChart Points="{Binding Week}" BarBrush="{DynamicResource AccentBrush}" Height="120"/>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="6">
+          <TextBlock Text="Последние освоенные" Classes="h3"/>
+          <TextBlock Text="Пока нет термина, чей интервал достиг цели." Classes="muted" IsVisible="{Binding !HasRecentMastered}"/>
+          <ItemsControl ItemsSource="{Binding RecentMastered}" IsVisible="{Binding HasRecentMastered}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding}" Margin="0,4,0,0"/>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="6">
+          <TextBlock Text="Последние повторения" Classes="h3"/>
+          <TextBlock Text="Журнал пока пуст." Classes="muted" IsVisible="{Binding !HasRecentReviewed}"/>
+          <ItemsControl ItemsSource="{Binding RecentReviewed}" IsVisible="{Binding HasRecentReviewed}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding}" Margin="0,4,0,0"/>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

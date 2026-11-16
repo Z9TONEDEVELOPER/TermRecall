@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TermRecall.ViewModels"
+             xmlns:controls="using:TermRecall.Controls"
+             x:Class="TermRecall.Views.HistoryView"
+             x:DataType="vm:HistoryViewModel"
+             Classes="page">
+  <Grid Margin="20,12,20,20">
+    <ScrollViewer>
+      <ItemsControl ItemsSource="{Binding Rows}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:HistoryRow">
+            <Border Classes="card" Margin="0,0,0,10">
+              <StackPanel Spacing="6">
+                <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
+                <TextBlock Text="{Binding When}" Classes="caption"/>
+                <TextBlock Text="{Binding Change}"/>
+                <TextBlock Text="{Binding Note}" Classes="muted"/>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+    <controls:EmptyState IsVisible="{Binding IsEmpty}" Headline="История пуста" Message="Расчёты SM-2 появятся после первого повторения." VerticalAlignment="Center"/>
+  </Grid>
+</UserControl>

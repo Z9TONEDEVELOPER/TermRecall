@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TermRecall.ViewModels"
+             x:Class="TermRecall.Views.CardDraftView"
+             x:DataType="vm:CardDraftViewModel"
+             Classes="page">
+  <ScrollViewer>
+    <StackPanel Margin="20,12,20,24" Spacing="10">
+      <TextBlock Text="Карточки из текста" Classes="h1"/>
+      <TextBlock Text="{Binding Preview}" Classes="muted" TextWrapping="Wrap"/>
+      <TextBlock Text="Набор" Classes="caption"/>
+      <ComboBox ItemsSource="{Binding DeckOptions}" SelectedItem="{Binding SelectedDeck}"/>
+      <TextBox Text="{Binding Source}" AcceptsReturn="True" MinHeight="220" TextWrapping="Wrap"
+               Watermark="CLR - Общеязыковая исполняющая среда&#10;GC — Сборщик мусора"/>
+      <TextBlock Text="{Binding Error}" Foreground="{DynamicResource DangerBrush}" TextWrapping="Wrap"/>
+      <Button Content="Создать карточки" Command="{Binding CreateCommand}" Classes="primary"/>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

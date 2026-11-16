@@ -1,0 +1,60 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TermRecall.ViewModels"
+             x:Class="TermRecall.Views.StudyView"
+             x:Name="Root"
+             x:DataType="vm:StudyViewModel"
+             Classes="page">
+  <ScrollViewer>
+    <StackPanel Margin="20,16,20,24" Spacing="14">
+      <TextBlock Text="Обучение" Classes="h1"/>
+      <TextBlock Text="{Binding GoalText}" Classes="muted"/>
+      <Button Content="{Binding ContinueText}" Command="{Binding ContinueCommand}" Classes="primary" IsVisible="{Binding CanContinue}"/>
+      <Button Content="По сроку и новые в пределах лимита" Command="{Binding StartAllCommand}" Classes="primary" IsVisible="{Binding !LimitReached}"/>
+      <Button Content="Повторить сверх дневного лимита" Command="{Binding StartBeyondLimitCommand}" Classes="secondary" IsVisible="{Binding LimitReached}"/>
+
+      <UniformGrid Columns="2">
+        <Border Classes="card" Margin="0,0,6,0">
+          <StackPanel>
+            <TextBlock Text="На сегодня" Classes="caption"/>
+            <TextBlock Text="{Binding DueText}" FontSize="26" FontWeight="SemiBold"/>
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Margin="6,0,0,0">
+          <StackPanel>
+            <TextBlock Text="Просрочено" Classes="caption"/>
+            <TextBlock Text="{Binding OverdueText}" FontSize="26" FontWeight="SemiBold"/>
+          </StackPanel>
+        </Border>
+      </UniformGrid>
+
+      <Button Content="{Binding NewText, StringFormat=Новые термины · {0}}" Command="{Binding StartNewCommand}" Classes="secondary"/>
+      <Button Content="{Binding DifficultText, StringFormat=Сложные термины · {0}}" Command="{Binding StartDifficultCommand}" Classes="secondary"/>
+      <Button Content="Вспомни определение" Command="{Binding StartWrittenCommand}" Classes="secondary"/>
+      <TextBlock Text="Письменный ответ хранится отдельно и не сдвигает дату повторения." Classes="caption"/>
+      <Button Content="Тест" Command="{Binding StartTestCommand}" Classes="secondary"/>
+      <TextBlock Text="Нужно выбрать верное определение. Дата повторения не меняется, правильный ответ виден сразу." Classes="caption" TextWrapping="Wrap"/>
+      <Button Content="Экзамен" Command="{Binding StartExamCommand}" Classes="secondary"/>
+      <TextBlock Text="Десять вопросов. Зачёт — от 70% верных. Дата повторения не меняется, ответы открываются в конце." Classes="caption" TextWrapping="Wrap"/>
+      <Button Content="Лаборатория SM-2" Command="{Binding StartLabCommand}" Classes="secondary"/>
+      <TextBlock Text="Черновик формулы. Можно подставить лёгкость, интервал и оценку. Термины и даты не меняются." Classes="caption" TextWrapping="Wrap"/>
+
+      <TextBlock Text="По набору" Classes="h2" Margin="0,8,0,0"/>
+      <ItemsControl ItemsSource="{Binding DeckRows}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:DeckStudyRow">
+            <Button x:CompileBindings="False"
+                    Command="{Binding DataContext.StartDeckCommand, ElementName=Root}"
+                    CommandParameter="{Binding Id}"
+                    Classes="secondary" Margin="0,0,0,10" HorizontalContentAlignment="Left">
+              <StackPanel Spacing="2">
+                <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                <TextBlock Text="{Binding Detail}" Classes="muted"/>
+              </StackPanel>
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

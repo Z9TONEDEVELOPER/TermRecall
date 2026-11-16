@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TermRecall.ViewModels"
+             xmlns:controls="using:TermRecall.Controls"
+             x:Class="TermRecall.Views.MainView"
+             x:DataType="vm:ShellViewModel"
+             Background="{DynamicResource AppBackgroundBrush}">
+  <Grid>
+    <Grid RowDefinitions="Auto,*,Auto">
+      <Border Grid.Row="0" IsVisible="{Binding CanGoBack}" Padding="8,8,16,0" Background="{DynamicResource AppBackgroundBrush}">
+        <Grid ColumnDefinitions="Auto,*">
+          <Button Content="Назад" Command="{Binding GoBackCommand}" Classes="quiet"/>
+          <TextBlock Grid.Column="1" Text="{Binding ScreenTitle}" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="16"/>
+        </Grid>
+      </Border>
+      <ContentControl Grid.Row="1" Content="{Binding CurrentPage}"/>
+      <Border Grid.Row="2" IsVisible="{Binding ShowTabs}" Background="{DynamicResource NavBrush}"
+              BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,1,0,0" Padding="8,6,8,8">
+        <Grid ColumnDefinitions="*,*,*,*">
+          <Button Classes="nav" Classes.selected="{Binding IsHomeSelected}" Command="{Binding SelectTabCommand}" CommandParameter="0">
+            <StackPanel Spacing="2" HorizontalAlignment="Center">
+              <Path Width="18" Height="18" Stretch="Uniform" Data="M3,10 L12,3 L21,10 V20 H15 V14 H9 V20 H3 Z"/>
+              <TextBlock Text="Главная"/>
+            </StackPanel>
+          </Button>
+          <Button Grid.Column="1" Classes="nav" Classes.selected="{Binding IsStudySelected}" Command="{Binding SelectTabCommand}" CommandParameter="1">
+            <StackPanel Spacing="2" HorizontalAlignment="Center">
+              <Path Width="18" Height="18" Stretch="Uniform" Data="M5,3 H19 V21 H5 Z M8,8 H16 M8,12 H16 M8,16 H13"/>
+              <TextBlock Text="Обучение"/>
+            </StackPanel>
+          </Button>
+          <Button Grid.Column="2" Classes="nav" Classes.selected="{Binding IsLibrarySelected}" Command="{Binding SelectTabCommand}" CommandParameter="2">
+            <StackPanel Spacing="2" HorizontalAlignment="Center">
+              <Path Width="18" Height="18" Stretch="Uniform" Data="M3,4 H9 V20 H3 Z M12,4 H18 V20 H12 Z"/>
+              <TextBlock Text="Библиотека"/>
+            </StackPanel>
+          </Button>
+          <Button Grid.Column="3" Classes="nav" Classes.selected="{Binding IsStatsSelected}" Command="{Binding SelectTabCommand}" CommandParameter="3">
+            <StackPanel Spacing="2" HorizontalAlignment="Center">
+              <Path Width="18" Height="18" Stretch="Uniform" Data="M3,14 H7 V20 H3 Z M9,9 H13 V20 H9 Z M15,4 H19 V20 H15 Z"/>
+              <TextBlock Text="Статистика"/>
+            </StackPanel>
+          </Button>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <controls:ConfirmationDialog IsVisible="{Binding IsDialogOpen}"/>
+    <Border IsVisible="{Binding IsToastOpen}" VerticalAlignment="Bottom" Margin="20,0,20,92"
+            Background="{DynamicResource TextBrush}" CornerRadius="16" Padding="16,12" IsHitTestVisible="False">
+      <TextBlock Text="{Binding ToastMessage}" Foreground="{DynamicResource AppBackgroundBrush}"/>
+    </Border>
+  </Grid>
+</UserControl>

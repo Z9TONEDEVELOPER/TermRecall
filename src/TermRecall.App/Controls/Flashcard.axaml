@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="TermRecall.Controls.Flashcard"
+             x:Name="Root">
+  <Border Classes="card" MinHeight="240" Padding="22" RenderTransformOrigin="50%,50%">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <Grid RowDefinitions="Auto,*" MinHeight="220">
+        <TextBlock x:Name="CategoryText" Classes="caption"/>
+        <StackPanel x:Name="FrontPanel" Grid.Row="1" Spacing="12" VerticalAlignment="Center" Margin="0,28,0,12">
+          <TextBlock x:Name="TitleText" FontSize="30" FontWeight="SemiBold" TextAlignment="Center"/>
+          <TextBlock Classes="muted" Text="Вспомните определение, затем откройте карточку." TextAlignment="Center"/>
+        </StackPanel>
+        <StackPanel x:Name="BackPanel" Grid.Row="1" Spacing="14" IsVisible="False" Margin="0,16,0,8">
+          <TextBlock x:Name="DefinitionText" FontSize="18" FontWeight="Medium"/>
+          <StackPanel x:Name="ExamplePanel" Spacing="6">
+            <TextBlock Classes="caption" Text="Пример"/>
+            <Border Background="{DynamicResource SurfaceAltBrush}" CornerRadius="14" Padding="12">
+              <TextBlock x:Name="ExampleText" FontFamily="Menlo,Consolas,monospace" FontSize="13"/>
+            </Border>
+          </StackPanel>
+          <StackPanel x:Name="ExplanationPanel" Spacing="4">
+            <TextBlock Classes="caption" Text="Пояснение"/>
+            <TextBlock x:Name="ExplanationText"/>
+          </StackPanel>
+        </StackPanel>
+      </Grid>
+    </ScrollViewer>
+  </Border>
+</UserControl>

@@ -1,0 +1,45 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F7F8FC"/>
+      <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="SurfaceAltBrush" Color="#F0F1F8"/>
+      <SolidColorBrush x:Key="AccentBrush" Color="#6558E8"/>
+      <SolidColorBrush x:Key="AccentSecondaryBrush" Color="#8B7CF6"/>
+      <SolidColorBrush x:Key="AccentSoftBrush" Color="#EEECFD"/>
+      <SolidColorBrush x:Key="SuccessBrush" Color="#22A06B"/>
+      <SolidColorBrush x:Key="SuccessSoftBrush" Color="#E5F6EE"/>
+      <SolidColorBrush x:Key="WarningBrush" Color="#E5A13B"/>
+      <SolidColorBrush x:Key="WarningSoftBrush" Color="#FFF4E3"/>
+      <SolidColorBrush x:Key="DangerBrush" Color="#E45D67"/>
+      <SolidColorBrush x:Key="DangerSoftBrush" Color="#FDECEE"/>
+      <SolidColorBrush x:Key="TextBrush" Color="#202236"/>
+      <SolidColorBrush x:Key="MutedBrush" Color="#85889B"/>
+      <SolidColorBrush x:Key="StrokeBrush" Color="#E6E8F2"/>
+      <SolidColorBrush x:Key="OnAccentBrush" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="NavBrush" Color="#FFFFFF"/>
+      <BoxShadows x:Key="CardShadow">0 10 28 0 #14202236</BoxShadows>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="AppBackgroundBrush" Color="#11121A"/>
+      <SolidColorBrush x:Key="SurfaceBrush" Color="#1C1E2B"/>
+      <SolidColorBrush x:Key="SurfaceAltBrush" Color="#252738"/>
+      <SolidColorBrush x:Key="AccentBrush" Color="#7058F5"/>
+      <SolidColorBrush x:Key="AccentSecondaryBrush" Color="#927CFF"/>
+      <SolidColorBrush x:Key="AccentSoftBrush" Color="#2A2448"/>
+      <SolidColorBrush x:Key="SuccessBrush" Color="#12C98B"/>
+      <SolidColorBrush x:Key="SuccessSoftBrush" Color="#14352C"/>
+      <SolidColorBrush x:Key="WarningBrush" Color="#FFB648"/>
+      <SolidColorBrush x:Key="WarningSoftBrush" Color="#3A2E18"/>
+      <SolidColorBrush x:Key="DangerBrush" Color="#FF667F"/>
+      <SolidColorBrush x:Key="DangerSoftBrush" Color="#3A2028"/>
+      <SolidColorBrush x:Key="TextBrush" Color="#F5F4FF"/>
+      <SolidColorBrush x:Key="MutedBrush" Color="#9A9CAF"/>
+      <SolidColorBrush x:Key="StrokeBrush" Color="#313448"/>
+      <SolidColorBrush x:Key="OnAccentBrush" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="NavBrush" Color="#1C1E2B"/>
+      <BoxShadows x:Key="CardShadow">0 12 28 0 #66000000</BoxShadows>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TermRecall.ViewModels"
+             x:Class="TermRecall.Views.DeckEditView"
+             x:DataType="vm:DeckEditViewModel"
+             Classes="page">
+  <ScrollViewer>
+    <StackPanel Margin="20,12,20,24" Spacing="10">
+      <TextBlock Text="{Binding ScreenTitle}" Classes="h1"/>
+      <TextBlock Text="Название" Classes="caption"/>
+      <TextBox Text="{Binding Name}"/>
+      <TextBlock Text="Описание" Classes="caption"/>
+      <TextBox Text="{Binding Description}" AcceptsReturn="True" MinHeight="90" TextWrapping="Wrap"/>
+      <TextBlock Text="{Binding Error}" Foreground="{DynamicResource DangerBrush}"/>
+      <Button Content="Сохранить" Command="{Binding SaveCommand}" Classes="primary"/>
+      <Button Content="Удалить набор" Command="{Binding DeleteCommand}" Classes="danger"/>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

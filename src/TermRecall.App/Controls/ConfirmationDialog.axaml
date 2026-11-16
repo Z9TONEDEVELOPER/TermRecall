@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TermRecall.ViewModels"
+             x:Class="TermRecall.Controls.ConfirmationDialog"
+             x:DataType="vm:ShellViewModel">
+  <Grid Background="#99000000">
+    <Border Classes="card" Margin="24" VerticalAlignment="Center" Padding="22">
+      <StackPanel Spacing="14">
+        <TextBlock Text="{Binding DialogTitle}" Classes="h2"/>
+        <TextBlock Text="{Binding DialogMessage}" Classes="muted"/>
+        <Button Content="{Binding DialogConfirm}" Command="{Binding AcceptDialogCommand}"
+                Classes.danger="{Binding DialogIsDanger}" Classes.primary="{Binding !DialogIsDanger}"/>
+        <Button Content="Отмена" Command="{Binding CancelDialogCommand}" Classes="secondary"/>
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

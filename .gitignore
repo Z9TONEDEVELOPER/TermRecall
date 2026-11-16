@@ -1,8 +1,8 @@
 # Сборки .NET
-[Bb]in/
-[Oo]bj/
-[Dd]ebug/
-[Rr]elease/
+**/[Bb]in/
+**/[Oo]bj/
+**/[Dd]ebug/
+**/[Rr]elease/
 artifacts/
 publish/
 *.binlog
@@ -62,6 +62,10 @@ local.properties
 
 # iOS / macOS
 *.app/
+!src/TermRecall.App/
+!src/TermRecall.App/**
+src/TermRecall.App/bin/
+src/TermRecall.App/obj/
 *.ipa
 *.dSYM/
 *.dSYM.zip
@@ -87,3 +91,4 @@ Desktop.ini
 *.swp
 *.tmp
 *.log
+course-work/

@@ -1,0 +1,203 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TermRecall.ViewModels"
+             xmlns:controls="using:TermRecall.Controls"
+             x:Class="TermRecall.Views.StatisticsView"
+             x:Name="Root"
+             x:DataType="vm:StatisticsViewModel"
+             Classes="page">
+  <ScrollViewer>
+    <StackPanel Margin="20,16,20,24" Spacing="14">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel>
+          <TextBlock Text="Статистика" Classes="h1"/>
+          <TextBlock Text="Все числа считаются по журналу повторений и текущим терминам." Classes="caption"/>
+        </StackPanel>
+        <Button Grid.Column="1" Content="Журнал" Classes="quiet" Command="{Binding OpenHistoryCommand}"/>
+      </Grid>
+
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Text="{Binding MonthTitle}" FontWeight="SemiBold"/>
+          <TextBlock Text="Календарь занятий. Точка — в этот день в журнале есть повторение. Пустой день серию не продолжает." Classes="caption" TextWrapping="Wrap"/>
+          <UniformGrid Columns="7">
+            <TextBlock Text="Пн" Classes="caption" HorizontalAlignment="Center"/>
+            <TextBlock Text="Вт" Classes="caption" HorizontalAlignment="Center"/>
+            <TextBlock Text="Ср" Classes="caption" HorizontalAlignment="Center"/>
+            <TextBlock Text="Чт" Classes="caption" HorizontalAlignment="Center"/>
+            <TextBlock Text="Пт" Classes="caption" HorizontalAlignment="Center"/>
+            <TextBlock Text="Сб" Classes="caption" HorizontalAlignment="Center"/>
+            <TextBlock Text="Вс" Classes="caption" HorizontalAlignment="Center"/>
+          </UniformGrid>
+          <ItemsControl ItemsSource="{Binding CalendarDays}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <UniformGrid Columns="7"/>
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:CalendarDayRow">
+                <StackPanel Margin="0,4" HorizontalAlignment="Center">
+                  <TextBlock Text="{Binding Day}" HorizontalAlignment="Center" FontWeight="SemiBold" IsVisible="{Binding IsToday}"/>
+                  <TextBlock Text="{Binding Day}" HorizontalAlignment="Center" IsVisible="{Binding ShowPlain}"/>
+                  <TextBlock Text="{Binding Day}" HorizontalAlignment="Center" Opacity="0.35" IsVisible="{Binding ShowMuted}"/>
+                  <TextBlock Text="{Binding Mark}" HorizontalAlignment="Center" FontSize="10" Foreground="{DynamicResource AccentBrush}"/>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Недельная цель по времени" FontWeight="SemiBold"/>
+          <TextBlock Text="{Binding WeekTimeText}" TextWrapping="Wrap"/>
+          <TextBlock Text="Минуты берутся из записанной длительности повторений текущей недели, с понедельника. Пустая длительность считается нулём и не додумывается." Classes="caption" TextWrapping="Wrap"/>
+          <controls:Meter Percent="{Binding WeekShare}" FillBrush="{DynamicResource AccentBrush}" Height="12"/>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Достижения" FontWeight="SemiBold"/>
+          <TextBlock Text="Условие проверяется по журналу и текущим статусам. Одна и та же награда записывается один раз. Дата — момент, когда экран это зафиксировал." Classes="caption" TextWrapping="Wrap"/>
+          <ItemsControl ItemsSource="{Binding Achievements}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:AchievementRow">
+                <StackPanel Margin="0,6,0,0" Spacing="2">
+                  <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
+                  <TextBlock Text="{Binding Detail}" Classes="muted" TextWrapping="Wrap"/>
+                  <TextBlock Text="{Binding Status}" Classes="caption"/>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+      <ItemsControl ItemsSource="{Binding Ranges}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" Spacing="8"/>
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:FilterChip">
+            <Button Content="{Binding Label}" Classes="chip" Classes.selected="{Binding Selected}"
+                    x:CompileBindings="False"
+                    Command="{Binding DataContext.SelectRangeCommand, ElementName=Root}"
+                    CommandParameter="{Binding Key}"/>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Эффективность обучения" Classes="caption"/>
+          <TextBlock Text="{Binding EffectivenessText}" FontSize="40" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}"/>
+          <TextBlock Text="{Binding EffectivenessNote}" Classes="muted"/>
+        </StackPanel>
+      </Border>
+
+      <UniformGrid Columns="2">
+        <Border Classes="card" Margin="0,0,6,8">
+          <StackPanel><TextBlock Text="Повторений" Classes="caption"/><TextBlock Text="{Binding ReviewsText}" FontSize="26" FontWeight="SemiBold"/></StackPanel>
+        </Border>
+        <Border Classes="card" Margin="6,0,0,8">
+          <StackPanel><TextBlock Text="Успешных" Classes="caption"/><TextBlock Text="{Binding SuccessCountText}" FontSize="26" FontWeight="SemiBold"/></StackPanel>
+        </Border>
+        <Border Classes="card" Margin="0,0,6,0">
+          <StackPanel><TextBlock Text="Неудачных" Classes="caption"/><TextBlock Text="{Binding FailCountText}" FontSize="26" FontWeight="SemiBold"/></StackPanel>
+        </Border>
+        <Border Classes="card" Margin="6,0,0,0">
+          <StackPanel><TextBlock Text="Средняя оценка" Classes="caption"/><TextBlock Text="{Binding AverageText}" FontSize="26" FontWeight="SemiBold"/></StackPanel>
+        </Border>
+      </UniformGrid>
+
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Text="{Binding SuccessText, StringFormat=Успешность {0}}" FontWeight="SemiBold"/>
+          <controls:Meter Percent="{Binding SuccessShare}" FillBrush="{DynamicResource SuccessBrush}" Height="12"/>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Активность" FontWeight="SemiBold"/>
+          <controls:BarChart Points="{Binding Activity}" BarBrush="{DynamicResource AccentBrush}" Height="140"/>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Динамика освоенных терминов" FontWeight="SemiBold"/>
+          <TextBlock Text="Число терминов, чей интервал к этому дню уже достиг целевого порога." Classes="caption"/>
+          <controls:BarChart Points="{Binding Mastery}" BarBrush="{DynamicResource SuccessBrush}" Height="120"/>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <TextBlock Text="Статусы сейчас" FontWeight="SemiBold"/>
+          <ItemsControl ItemsSource="{Binding Statuses}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="controls:LabeledValue">
+                <Grid ColumnDefinitions="110,*,40" Margin="0,4">
+                  <TextBlock Text="{Binding Label}" VerticalAlignment="Center"/>
+                  <controls:Meter Grid.Column="1" Percent="{Binding Share}" FillBrush="{DynamicResource AccentSecondaryBrush}" Height="10" VerticalAlignment="Center"/>
+                  <TextBlock Grid.Column="2" Text="{Binding Value}" HorizontalAlignment="Right"/>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <UniformGrid Columns="2">
+        <Border Classes="card" Margin="0,0,6,0"><StackPanel><TextBlock Text="Освоены" Classes="caption"/><TextBlock Text="{Binding MasteredText}" FontSize="24" FontWeight="SemiBold"/></StackPanel></Border>
+        <Border Classes="card" Margin="6,0,0,0"><StackPanel><TextBlock Text="Изучаются" Classes="caption"/><TextBlock Text="{Binding LearningText}" FontSize="24" FontWeight="SemiBold"/></StackPanel></Border>
+      </UniformGrid>
+      <UniformGrid Columns="2">
+        <Border Classes="card" Margin="0,0,6,0"><StackPanel><TextBlock Text="Сложные" Classes="caption"/><TextBlock Text="{Binding DifficultText}" FontSize="24" FontWeight="SemiBold"/></StackPanel></Border>
+        <Border Classes="card" Margin="6,0,0,0"><StackPanel><TextBlock Text="Новые" Classes="caption"/><TextBlock Text="{Binding NewText}" FontSize="24" FontWeight="SemiBold"/></StackPanel></Border>
+      </UniformGrid>
+      <Border Classes="card">
+        <StackPanel>
+          <TextBlock Text="Средний текущий интервал" Classes="caption"/>
+          <TextBlock Text="{Binding IntervalText}" FontSize="24" FontWeight="SemiBold"/>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Text="По категориям" FontWeight="SemiBold"/>
+          <TextBlock Text="Повторения этого периода отнесены к категории, которая стоит у термина сейчас." Classes="caption" TextWrapping="Wrap"/>
+          <TextBlock Text="В библиотеке пока нет терминов." Classes="muted" IsVisible="{Binding !HasCategories}"/>
+          <ItemsControl ItemsSource="{Binding Categories}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:CategoryStatRow">
+                <StackPanel Margin="0,6,0,0" Spacing="2">
+                  <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                  <TextBlock Text="{Binding Detail}" Classes="muted" TextWrapping="Wrap"/>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Прогноз нагрузки" FontWeight="SemiBold"/>
+          <TextBlock Text="Только уже назначенные даты следующего повторения, включая просроченные. Новые термины без даты не входят. Следующий визит после этой даты не достраивается: оценка, которая сдвинет интервал, ещё неизвестна."
+                     Classes="caption" TextWrapping="Wrap"/>
+          <UniformGrid Columns="3">
+            <StackPanel Margin="0,0,6,0"><TextBlock Text="7 дней" Classes="caption"/><TextBlock Text="{Binding Forecast7}" FontSize="24" FontWeight="SemiBold"/></StackPanel>
+            <StackPanel Margin="6,0"><TextBlock Text="14 дней" Classes="caption"/><TextBlock Text="{Binding Forecast14}" FontSize="24" FontWeight="SemiBold"/></StackPanel>
+            <StackPanel Margin="6,0,0,0"><TextBlock Text="30 дней" Classes="caption"/><TextBlock Text="{Binding Forecast30}" FontSize="24" FontWeight="SemiBold"/></StackPanel>
+          </UniformGrid>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

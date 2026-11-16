@@ -1,0 +1,123 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TermRecall.ViewModels"
+             xmlns:controls="using:TermRecall.Controls"
+             x:Class="TermRecall.Views.LibraryView"
+             x:Name="Root"
+             x:DataType="vm:LibraryViewModel"
+             x:CompileBindings="True"
+             Classes="page">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+    <Grid Margin="20,16,20,12" RowDefinitions="Auto,Auto,Auto,*">
+      <StackPanel Spacing="12">
+        <TextBlock Text="Библиотека" Classes="h1" VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+        <WrapPanel HorizontalAlignment="Stretch" ItemSpacing="8" LineSpacing="8">
+          <Button Content="Из текста" Classes="quiet" Command="{Binding DraftCardsCommand}"/>
+          <Button Content="Выбрать" Classes="quiet" Command="{Binding ToggleSelectionCommand}"/>
+          <Button Content="Набор" Classes="quiet" Command="{Binding AddDeckCommand}"/>
+          <Button Content="Термин" Classes="quiet" Command="{Binding AddTermCommand}"/>
+        </WrapPanel>
+      </StackPanel>
+      <TextBox Grid.Row="1" Margin="0,12,0,8" Watermark="Поиск по названию, определению и примеру" Text="{Binding SearchText}"/>
+      <StackPanel Grid.Row="2" Spacing="8">
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" IsScrollChainingEnabled="True">
+          <ItemsControl ItemsSource="{Binding DeckChips}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="8"/>
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:FilterChip">
+                <Button Content="{Binding Label}" Classes="chip" Classes.selected="{Binding Selected}" Margin="0,0,0,8"
+                        x:CompileBindings="False"
+                        Command="{Binding DataContext.SelectDeckCommand, ElementName=Root}"
+                        CommandParameter="{Binding Key}"/>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" IsScrollChainingEnabled="True">
+          <ItemsControl ItemsSource="{Binding StatusChips}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="8"/>
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:FilterChip">
+                <Button Content="{Binding Label}" Classes="chip" Classes.selected="{Binding Selected}"
+                        x:CompileBindings="False"
+                        Command="{Binding DataContext.SelectStatusCommand, ElementName=Root}"
+                        CommandParameter="{Binding Key}"/>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" IsScrollChainingEnabled="True">
+          <ItemsControl ItemsSource="{Binding CategoryChips}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="8"/>
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:FilterChip">
+                <Button Content="{Binding Label}" Classes="chip" Classes.selected="{Binding Selected}"
+                        x:CompileBindings="False"
+                        Command="{Binding DataContext.SelectCategoryCommand, ElementName=Root}"
+                        CommandParameter="{Binding Key}"/>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+        <ComboBox ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort}" Margin="0,4,0,8"/>
+        <Border Classes="card" IsVisible="{Binding SelectionMode}" Margin="0,0,0,8">
+          <StackPanel Spacing="8">
+            <TextBlock Text="Отмеченные термины. Перенос меняет только набор, срок повторения остаётся." Classes="caption" TextWrapping="Wrap"/>
+            <ComboBox ItemsSource="{Binding MoveDecks}" SelectedItem="{Binding MoveDeck}"/>
+            <Button Content="Перенести в набор" Command="{Binding MoveSelectedCommand}" Classes="secondary"/>
+            <Button Content="В архив" Command="{Binding ArchiveSelectedCommand}" Classes="secondary"/>
+            <Button Content="Вернуть из архива" Command="{Binding RestoreSelectedCommand}" Classes="secondary"/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+      <Grid Grid.Row="3" MinHeight="160">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <ItemsControl ItemsSource="{Binding Rows}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:TermRow">
+                <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,10">
+                  <CheckBox Grid.Column="0" Margin="0,0,8,0" VerticalAlignment="Center"
+                            IsVisible="{Binding DataContext.SelectionMode, ElementName=Root}"
+                            IsChecked="{Binding Selected}"/>
+                  <Button Grid.Column="1" Classes="secondary" HorizontalContentAlignment="Left" HorizontalAlignment="Stretch"
+                          x:CompileBindings="False"
+                          Command="{Binding DataContext.OpenTermCommand, ElementName=Root}"
+                          CommandParameter="{Binding Id}">
+                    <StackPanel Spacing="4">
+                      <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
+                        <Border Grid.Column="1" Background="{DynamicResource AccentSoftBrush}" CornerRadius="10" Padding="8,2">
+                          <TextBlock Text="{Binding Status}" FontSize="12" Foreground="{DynamicResource AccentBrush}"/>
+                        </Border>
+                      </Grid>
+                      <TextBlock Text="{Binding Definition}" MaxLines="2" TextTrimming="CharacterEllipsis" Classes="muted"/>
+                      <TextBlock Text="{Binding Meta}" Classes="caption"/>
+                    </StackPanel>
+                  </Button>
+                  <Button Grid.Column="2" Classes="quiet" MinWidth="48" Margin="8,0,0,0"
+                          Content="{Binding FavoriteMark}"
+                          x:CompileBindings="False"
+                          Command="{Binding DataContext.ToggleFavoriteCommand, ElementName=Root}"
+                          CommandParameter="{Binding Id}"/>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+        <controls:EmptyState IsVisible="{Binding IsEmpty}" Headline="Пусто" Message="{Binding EmptyText}" VerticalAlignment="Center"/>
+      </Grid>
+    </Grid>
+  </ScrollViewer>
+</UserControl>

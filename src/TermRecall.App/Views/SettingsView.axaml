@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TermRecall.ViewModels"
+             x:Class="TermRecall.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel"
+             Classes="page">
+  <ScrollViewer>
+    <StackPanel Margin="20,12,20,28" Spacing="10">
+      <TextBlock Text="Настройки" Classes="h1"/>
+      <TextBlock Text="Имя" Classes="caption"/>
+      <TextBox Text="{Binding DisplayName}"/>
+      <TextBlock Text="Тема" Classes="caption"/>
+      <ComboBox ItemsSource="{Binding Themes}" SelectedItem="{Binding SelectedTheme}"/>
+      <TextBlock Text="Повторений в день" Classes="caption"/>
+      <NumericUpDown Value="{Binding DailyReviewLimit}" Minimum="1" Maximum="500" Increment="1"/>
+      <TextBlock Text="Новых терминов в день" Classes="caption"/>
+      <NumericUpDown Value="{Binding DailyNewTerms}" Minimum="0" Maximum="200" Increment="1"/>
+      <TextBlock Text="Минут за неделю" Classes="caption"/>
+      <NumericUpDown Value="{Binding WeeklyMinutes}" Minimum="0" Maximum="10080" Increment="5"/>
+      <TextBlock Text="Цель по записанному времени повторений. 0 — цель не задана. Пустая длительность карточки в зачёт не идёт." Classes="muted" TextWrapping="Wrap"/>
+      <TextBlock Text="Целевой интервал освоения, дни" Classes="caption"/>
+      <NumericUpDown Value="{Binding MasteryTarget}" Minimum="1" Maximum="3650" Increment="1"/>
+      <TextBlock Text="Показатель освоения сравнивает текущий интервал с этим порогом и не измеряет вероятность припоминания." Classes="muted"/>
+      <CheckBox Content="Добавлять новые термины в общую очередь" IsChecked="{Binding IncludeNewTerms}"/>
+      <CheckBox Content="Напоминать о повторении" IsChecked="{Binding ReminderEnabled}"/>
+      <TextBlock Text="Время напоминания" Classes="caption"/>
+      <TimePicker SelectedTime="{Binding ReminderTime}" ClockIdentifier="24HourClock"/>
+      <TextBlock Text="Веса индекса эффективности, сумма равна 1" Classes="caption"/>
+      <NumericUpDown Value="{Binding WeightSuccess}" Minimum="0" Maximum="1" Increment="0.05" FormatString="0.00"/>
+      <TextBlock Text="Успешность" Classes="caption"/>
+      <NumericUpDown Value="{Binding WeightRegularity}" Minimum="0" Maximum="1" Increment="0.05" FormatString="0.00"/>
+      <TextBlock Text="Регулярность" Classes="caption"/>
+      <NumericUpDown Value="{Binding WeightMastery}" Minimum="0" Maximum="1" Increment="0.05" FormatString="0.00"/>
+      <TextBlock Text="Доля освоенных" Classes="caption"/>
+      <TextBlock Text="{Binding Error}" Foreground="{DynamicResource DangerBrush}"/>
+      <Button Content="Сохранить" Command="{Binding SaveCommand}" Classes="primary"/>
+      <TextBlock Text="Демонстрационные данные" Classes="h2" Margin="0,10,0,0"/>
+      <TextBlock Text="{Binding DemoText}" Classes="muted" TextWrapping="Wrap"/>
+      <Button Content="Создать и открыть демобазу" Command="{Binding OpenDemoCommand}" Classes="secondary"/>
+      <Button Content="Пересоздать демонстрационные данные" Command="{Binding RecreateDemoCommand}" Classes="secondary"/>
+      <Button Content="Удалить демонстрационные данные" Command="{Binding DeleteDemoCommand}" Classes="danger"/>
+      <Button Content="Вернуться к своей базе" Command="{Binding UseUserCommand}" Classes="secondary"/>
+      <TextBlock Text="Данные" Classes="h2" Margin="0,10,0,0"/>
+      <Button Content="Экспорт CSV" Command="{Binding ExportCsvCommand}" Classes="secondary"/>
+      <Button Content="Экспорт JSON" Command="{Binding ExportJsonCommand}" Classes="secondary"/>
+      <TextBlock Text="JSON можно открыть на другом устройстве. Картинка и звук попадут в файл, если каждый не больше 1,5 МБ. Облачной синхронизации нет." Classes="caption" TextWrapping="Wrap"/>
+      <Button Content="PDF-отчёт" Command="{Binding ExportPdfCommand}" Classes="secondary"/>
+      <TextBlock Text="В PDF попадают текущие числа журнала и библиотеки без архива. Прогноз будущих оценок туда не пишется." Classes="caption" TextWrapping="Wrap"/>
+      <Button Content="Импорт CSV или JSON" Command="{Binding ImportCommand}" Classes="secondary"/>
+      <Button Content="Резервная копия" Command="{Binding BackupCommand}" Classes="secondary"/>
+      <Button Content="Восстановить из копии" Command="{Binding RestoreCommand}" Classes="secondary"/>
+      <Button Content="Сбросить статистику" Command="{Binding ResetCommand}" Classes="danger"/>
+      <Border Classes="card" Margin="0,8,0,0">
+        <TextBlock Text="{Binding About}"/>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

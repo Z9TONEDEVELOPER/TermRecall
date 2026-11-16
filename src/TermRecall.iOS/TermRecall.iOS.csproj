@@ -10,11 +10,11 @@
     <EnableCodeSigning>true</EnableCodeSigning>
     <CodesignKey>Apple Development: z9townerwork@yahoo.com (8NTU7G3264)</CodesignKey>
     <_SpecifiedCodesignKey>Apple Development: z9townerwork@yahoo.com (8NTU7G3264)</_SpecifiedCodesignKey>
-    <CodesignRequireProvisioningProfile>false</CodesignRequireProvisioningProfile>
+    <CodesignRequireProvisioningProfile>true</CodesignRequireProvisioningProfile>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' != 'Debug' ">
-    <EnableCodeSigning>false</EnableCodeSigning>
-    <CodesignKey>-</CodesignKey>
+    <EnableCodeSigning>true</EnableCodeSigning>
+    <CodesignKey>Apple Development: z9townerwork@yahoo.com (8NTU7G3264)</CodesignKey>
   </PropertyGroup>
 
   <ItemGroup>

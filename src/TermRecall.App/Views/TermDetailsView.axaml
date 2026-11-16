@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TermRecall.ViewModels"
+             x:Class="TermRecall.Views.TermDetailsView"
+             x:DataType="vm:TermDetailsViewModel"
+             Classes="page">
+  <ScrollViewer>
+    <StackPanel Margin="20,12,20,24" Spacing="12">
+      <TextBlock Text="{Binding TitleText}" Classes="h1"/>
+      <TextBlock Text="{Binding Meta}" Classes="muted"/>
+      <Border Classes="card">
+        <TextBlock Text="{Binding Definition}" FontSize="18"/>
+      </Border>
+      <Border Classes="card" IsVisible="{Binding HasExample}">
+        <StackPanel Spacing="4">
+          <TextBlock Text="Пример" Classes="caption"/>
+          <TextBlock Text="{Binding Example}"/>
+        </StackPanel>
+      </Border>
+      <Border Classes="card" IsVisible="{Binding HasExplanation}">
+        <StackPanel Spacing="4">
+          <TextBlock Text="Пояснение" Classes="caption"/>
+          <TextBlock Text="{Binding Explanation}"/>
+        </StackPanel>
+      </Border>
+      <Border Classes="card" IsVisible="{Binding HasNotes}">
+        <TextBlock Text="{Binding Notes}" TextWrapping="Wrap"/>
+      </Border>
+      <Border Classes="card">
+        <TextBlock Text="{Binding Schedule}"/>
+      </Border>
+      <Image Source="{Binding Picture}" MaxHeight="220" Stretch="Uniform" IsVisible="{Binding HasPicture}"/>
+      <Button Content="Слушать запись" Command="{Binding PlayAudioCommand}" Classes="secondary" IsVisible="{Binding HasAudio}"/>
+      <Button Content="Прикрепить картинку или звук" Command="{Binding AttachCommand}" Classes="secondary"/>
+      <TextBlock Text="{Binding MediaNote}" Classes="caption" TextWrapping="Wrap"/>
+      <Button Content="{Binding FavoriteText}" Command="{Binding ToggleFavoriteCommand}" Classes="secondary"/>
+      <Button Content="Редактировать" Command="{Binding EditCommand}" Classes="primary"/>
+      <Button Content="История расчётов" Command="{Binding HistoryCommand}" Classes="secondary"/>
+      <Button Content="Удалить" Command="{Binding DeleteCommand}" Classes="danger"/>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

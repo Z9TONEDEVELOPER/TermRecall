@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TermRecall.ViewModels"
+             x:Class="TermRecall.Views.TermEditView"
+             x:DataType="vm:TermEditViewModel"
+             Classes="page">
+  <ScrollViewer>
+    <StackPanel Margin="20,12,20,24" Spacing="10">
+      <TextBlock Text="{Binding ScreenTitle}" Classes="h1"/>
+      <TextBlock Text="Название" Classes="caption"/>
+      <TextBox Text="{Binding TitleText}" Watermark="Например, CLR"/>
+      <TextBlock Text="Определение" Classes="caption"/>
+      <TextBox Text="{Binding Definition}" AcceptsReturn="True" MinHeight="96" TextWrapping="Wrap"/>
+      <TextBlock Text="Пример" Classes="caption"/>
+      <TextBox Text="{Binding Example}" AcceptsReturn="True" MinHeight="72" Watermark="Необязательно" TextWrapping="Wrap"/>
+      <TextBlock Text="Код" Classes="caption"/>
+      <TextBox Text="{Binding Code}" Watermark="Необязательно, например GC.Collect"/>
+      <TextBlock Text="Ссылка" Classes="caption"/>
+      <TextBox Text="{Binding Link}" Watermark="https://"/>
+      <TextBlock Text="Теги через запятую" Classes="caption"/>
+      <TextBox Text="{Binding Tags}" Watermark="память, сборка"/>
+      <CheckBox Content="В архиве: не попадает в повторение, тест и экзамен" IsChecked="{Binding Archived}"/>
+      <TextBlock Text="Пояснение" Classes="caption"/>
+      <TextBox Text="{Binding Explanation}" AcceptsReturn="True" MinHeight="72" Watermark="Необязательно" TextWrapping="Wrap"/>
+      <TextBlock Text="Набор" Classes="caption"/>
+      <ComboBox ItemsSource="{Binding DeckOptions}" SelectedItem="{Binding SelectedDeck}"/>
+      <TextBlock Text="Категория" Classes="caption"/>
+      <ComboBox ItemsSource="{Binding CategoryOptions}" SelectedItem="{Binding SelectedCategory}"/>
+      <TextBlock Text="Или новая категория" Classes="caption"/>
+      <TextBox Text="{Binding NewCategory}" Watermark="Необязательно"/>
+      <TextBlock Text="{Binding Error}" Foreground="{DynamicResource DangerBrush}"/>
+      <Button Content="Сохранить" Command="{Binding SaveCommand}" Classes="primary" Margin="0,8,0,0"/>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

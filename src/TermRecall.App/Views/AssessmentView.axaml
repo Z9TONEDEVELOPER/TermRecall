@@ -1,0 +1,52 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TermRecall.ViewModels"
+             x:Class="TermRecall.Views.AssessmentView"
+             x:Name="Root"
+             x:DataType="vm:AssessmentViewModel"
+             Classes="page">
+  <Grid Margin="16,8,16,12" RowDefinitions="Auto,*,Auto">
+    <StackPanel Spacing="8" IsVisible="{Binding HasQuestion}">
+      <TextBlock Text="{Binding ProgressText}" FontWeight="SemiBold"/>
+      <ProgressBar Minimum="0" Maximum="1" Value="{Binding Progress}"/>
+      <TextBlock Text="{Binding ModeNote}" Classes="muted" TextWrapping="Wrap"/>
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="1" Margin="0,8">
+      <StackPanel Spacing="12" IsVisible="{Binding HasQuestion}">
+        <Border Classes="card">
+          <StackPanel Spacing="6">
+            <TextBlock Text="Что означает термин" Classes="caption"/>
+            <TextBlock Text="{Binding Prompt}" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+        <ItemsControl ItemsSource="{Binding Options}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:QuizOption">
+              <Button Classes="secondary" Margin="0,0,0,8" HorizontalContentAlignment="Left"
+                      HorizontalAlignment="Stretch" IsEnabled="{Binding DataContext.CanAnswer, ElementName=Root}"
+                      x:CompileBindings="False"
+                      Command="{Binding DataContext.ChooseCommand, ElementName=Root}"
+                      CommandParameter="{Binding}">
+                <TextBlock Text="{Binding Text}" TextWrapping="Wrap"/>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <Border Classes="card" IsVisible="{Binding ShowFeedback}">
+          <TextBlock Text="{Binding Feedback}" TextWrapping="Wrap"/>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <StackPanel Grid.Row="2" Spacing="8">
+      <Button Content="Дальше" Command="{Binding ContinueCommand}" Classes="primary" IsVisible="{Binding ShowFeedback}"/>
+      <StackPanel IsVisible="{Binding IsComplete}" Spacing="12">
+        <Border Classes="card">
+          <TextBlock Text="{Binding Summary}" FontSize="18" TextWrapping="Wrap"/>
+        </Border>
+        <Button Content="К обучению" Command="{Binding FinishSessionCommand}" Classes="primary"/>
+      </StackPanel>
+    </StackPanel>
+  </Grid>
+</UserControl>
